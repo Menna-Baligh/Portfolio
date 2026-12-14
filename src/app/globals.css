@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  --noir-obsidian: #0b0c0f;
+  --noir-charcoal: #15171b;
+  --noir-graphite: #25282e;
+  --noir-steel: #777c85;
+  --noir-silver: #c5c8ce;
+  --noir-pearl: #f2f2f0;
+  --noir-muted: #858991;
+}
+
+@theme inline {
+  --color-obsidian: var(--noir-obsidian);
+  --color-charcoal: var(--noir-charcoal);
+  --color-graphite: var(--noir-graphite);
+  --color-steel: var(--noir-steel);
+  --color-silver: var(--noir-silver);
+  --color-pearl: var(--noir-pearl);
+  --color-muted: var(--noir-muted);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  color-scheme: dark;
+  background-color: var(--noir-obsidian);
+  color: var(--noir-pearl);
+}
+
+body {
+  min-height: 100%;
+  background: linear-gradient(180deg, #0b0c0f 0%, #15171b 100%);
+  background-attachment: fixed;
+  color: var(--noir-pearl);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+:focus-visible {
+  outline: 2px solid var(--noir-silver);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
