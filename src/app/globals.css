@@ -68,3 +68,58 @@ h6 {
     transition-duration: 0.01ms !important;
   }
 }
+
+@keyframes ambient-drift {
+  0%,
+  100% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.06);
+    opacity: 0.85;
+  }
+}
+
+@keyframes panel-scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(260px);
+    opacity: 0.9;
+  }
+  88%,
+  100% {
+    transform: translateY(280px);
+    opacity: 0;
+  }
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.animate-ambient-drift {
+  animation: ambient-drift 16s ease-in-out infinite;
+}
+
+.animate-panel-scan {
+  animation: panel-scan 7.5s ease-in-out infinite;
+}
+
+.animate-status-pulse {
+  animation: status-pulse 3s ease-in-out infinite;
+}

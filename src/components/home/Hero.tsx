@@ -19,7 +19,12 @@ export function Hero() {
         };
 
   return (
-    <section className="mx-auto max-w-6xl px-6 pb-14 pt-10 sm:pb-16 sm:pt-14 lg:pb-20 lg:pt-16">
+    <section className="relative mx-auto max-w-6xl overflow-hidden px-6 pb-14 pt-10 sm:pb-16 sm:pt-14 lg:pb-20 lg:pt-16">
+      {/* Subtle Continuous Ambient Background Light */}
+      <div
+        aria-hidden="true"
+        className="animate-ambient-drift pointer-events-none absolute -top-24 left-1/4 -z-10 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(197,200,206,0.05)_0%,transparent_70%)]"
+      />
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
         {/* Left Column — Typography-Led Editorial Hero */}
         <div className="lg:col-span-7">
@@ -36,7 +41,7 @@ export function Hero() {
           >
             <span
               aria-hidden="true"
-              className="inline-block h-1.5 w-1.5 rounded-full bg-silver"
+              className="animate-status-pulse inline-block h-1.5 w-1.5 rounded-full bg-silver"
             />
             <span>MANSOURA, EGYPT / OPEN TO OPPORTUNITIES</span>
           </motion.div>
@@ -124,8 +129,13 @@ export function Hero() {
         >
           <div
             aria-label="Developer API profile representation"
-            className="rounded-sm border border-graphite bg-charcoal/70"
+            className="relative overflow-hidden rounded-sm border border-graphite bg-charcoal/70"
           >
+            {/* Subtle Continuous Scan Line */}
+            <div
+              aria-hidden="true"
+              className="animate-panel-scan pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-silver/25 to-transparent"
+            />
             <div className="flex items-center justify-between border-b border-graphite px-4 py-2.5 font-mono text-xs">
               <span className="text-silver">GET /api/v1/profile</span>
               <span className="text-muted">200 OK</span>
