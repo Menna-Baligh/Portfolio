@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { profile } from "@/content/profile";
-import { skillCategories } from "@/content/skills";
 import { education, trainings } from "@/content/education";
-import { achievements } from "@/content/achievements";
 import { MotionReveal } from "@/components/home/MotionReveal";
 
 export const metadata: Metadata = {
@@ -22,12 +20,62 @@ export const metadata: Metadata = {
   },
 };
 
-const unverifiedSkills = new Set(["Stripe", "CI/CD"]);
+const expertiseGroups = [
+  {
+    number: "01",
+    title: "BACKEND DEVELOPMENT",
+    items: "PHP · Laravel · RESTful APIs · OOP · MVC · Queues & Jobs · Laravel Reverb",
+    span: "sm:col-span-2",
+  },
+  {
+    number: "02",
+    title: "DATABASE & DATA MANAGEMENT",
+    items: "MySQL · Eloquent ORM · Database Design · Query Optimization",
+    span: "sm:col-span-1",
+  },
+  {
+    number: "03",
+    title: "FRONTEND BASICS",
+    items: "HTML5 · CSS3 · Bootstrap · JavaScript · Blade",
+    span: "sm:col-span-1",
+  },
+  {
+    number: "04",
+    title: "AUTHENTICATION & SECURITY",
+    items: "Sanctum · JWT · Spatie Permissions · RBAC · Google OAuth · OTP",
+    span: "sm:col-span-1",
+  },
+  {
+    number: "05",
+    title: "THIRD-PARTY INTEGRATIONS",
+    items:
+      "Paymob · Stripe · PayPal · Firebase · Brevo · Vonage · Azure Blob Storage · Gemini API · Groq API",
+    span: "sm:col-span-2",
+  },
+  {
+    number: "06",
+    title: "TESTING & API DOCUMENTATION",
+    items: "Pest · Unit Testing · Feature Testing · Postman · Scribe · Scalar · Swagger",
+    span: "sm:col-span-1",
+  },
+  {
+    number: "07",
+    title: "DEVOPS & DEVELOPMENT TOOLS",
+    items: "Git · GitHub · VS Code · Railway · cPanel · GitHub Actions",
+    span: "sm:col-span-1",
+  },
+  {
+    number: "08",
+    title: "SYSTEM ARCHITECTURE",
+    items: "Multi-tenancy · Services · Modular Design",
+    span: "sm:col-span-1",
+  },
+];
 
 export default function AboutPage() {
   return (
     <main className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
-      {/* Hero */}
+      {/* A. Page Header */}
       <MotionReveal>
         <header className="max-w-3xl space-y-5">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-steel">
@@ -42,71 +90,67 @@ export default function AboutPage() {
         </header>
       </MotionReveal>
 
-      {/* Professional Introduction */}
+      {/* B. Introduction */}
       <MotionReveal delay={0.06}>
         <section className="mt-16 border-t border-graphite/80 pt-14 sm:mt-20">
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-steel">
+              <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-steel lg:sticky lg:top-28">
                 Introduction
               </h2>
             </div>
             <div className="lg:col-span-8">
-              <p className="text-base leading-relaxed text-muted sm:text-lg">
-                {profile.aboutBio}
+              <p className="max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+                I am a Backend Developer with hands-on experience building web
+                applications and RESTful APIs using Laravel, PHP, and MySQL.
+                With a strong foundation in computer science and a fourth-place
+                graduation ranking, I focus on designing reliable backend
+                systems, well-structured databases, and maintainable solutions
+                to complex requirements.
               </p>
             </div>
           </div>
         </section>
       </MotionReveal>
 
-      {/* Technical Expertise */}
+      {/* C. Technical Expertise — Asymmetric Editorial Grid */}
       <MotionReveal delay={0.08}>
         <section className="mt-16 border-t border-graphite/80 pt-14 sm:mt-20">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-steel">
+              <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-steel lg:sticky lg:top-28">
                 Technical Expertise
               </h2>
             </div>
-            <div className="grid gap-6 sm:grid-cols-2 lg:col-span-8">
-              {skillCategories.map((category) => {
-                const verifiedItems = category.items.filter(
-                  (item) => !unverifiedSkills.has(item)
-                );
-
-                return (
-                  <div
-                    key={category.id}
-                    className="border border-graphite/80 bg-charcoal/30 p-6"
-                  >
-                    <h3 className="font-mono text-xs uppercase tracking-wider text-silver">
-                      {category.title}
-                    </h3>
-                    <ul className="mt-4 flex flex-wrap gap-2">
-                      {verifiedItems.map((item) => (
-                        <li
-                          key={item}
-                          className="border border-graphite bg-obsidian/70 px-2.5 py-1 font-mono text-xs text-muted"
-                        >
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
+            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
+              {expertiseGroups.map((group) => (
+                <div
+                  key={group.number}
+                  className={`${group.span} border border-graphite/80 bg-charcoal/30 p-6 transition-colors duration-200 hover:border-steel/80 hover:bg-charcoal/50`}
+                >
+                  <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-wider text-steel">
+                    <span>{group.number}</span>
+                    <span aria-hidden="true" className="text-graphite">
+                      —
+                    </span>
+                    <span className="text-silver">{group.title}</span>
                   </div>
-                );
-              })}
+                  <p className="mt-4 font-mono text-xs leading-relaxed text-muted">
+                    {group.items}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
       </MotionReveal>
 
-      {/* Education */}
+      {/* D. Education */}
       <MotionReveal delay={0.1}>
         <section className="mt-16 border-t border-graphite/80 pt-14 sm:mt-20">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-steel">
+              <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-steel lg:sticky lg:top-28">
                 Education
               </h2>
             </div>
@@ -127,7 +171,7 @@ export default function AboutPage() {
                   <p className="mt-2 text-sm text-silver">
                     {entry.institution}
                   </p>
-                  <p className="mt-3 font-mono text-xs text-muted">
+                  <p className="mt-3 font-mono text-xs text-silver">
                     Grade: {entry.grade}
                   </p>
                   <ul className="mt-4 space-y-2 border-t border-graphite/80 pt-4 text-sm text-muted">
@@ -135,7 +179,7 @@ export default function AboutPage() {
                       <li key={highlight} className="flex gap-3">
                         <span
                           aria-hidden="true"
-                          className="mt-2 h-1 w-1 shrink-0 rounded-full bg-silver"
+                          className="mt-2 h-1 w-1 shrink-0 bg-silver"
                         />
                         <span>{highlight}</span>
                       </li>
@@ -148,34 +192,33 @@ export default function AboutPage() {
         </section>
       </MotionReveal>
 
-      {/* Certifications & Training */}
+      {/* E. Certifications & Training */}
       <MotionReveal delay={0.12}>
         <section className="mt-16 border-t border-graphite/80 pt-14 sm:mt-20">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-steel">
-                CERTIFICATIONS &amp; TRAINING
+              <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-steel lg:sticky lg:top-28">
+                Certifications &amp; Training
               </h2>
             </div>
             <div className="divide-y divide-graphite/80 border-y border-graphite/80 lg:col-span-8">
-              {trainings.map((training) => (
+              {trainings.map((training, index) => (
                 <div
                   key={training.title}
-                  className="flex flex-col justify-between gap-2 py-5 sm:flex-row sm:items-center"
+                  className="group flex flex-col justify-between gap-2 py-5 transition-transform duration-200 hover:translate-x-1 sm:flex-row sm:items-center"
                 >
                   <div>
                     <h3 className="font-heading text-base font-medium text-pearl">
+                      <span className="mr-3 font-mono text-xs text-steel">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
                       {training.title}
                     </h3>
-                    <p className="mt-0.5 text-sm text-muted">
+                    <p className="mt-1 pl-7 text-sm text-muted">
                       {training.organization}
+                      {training.details ? ` | ${training.details}` : ""}
                     </p>
                   </div>
-                  {training.details && (
-                    <span className="font-mono text-xs text-steel">
-                      {training.details}
-                    </span>
-                  )}
                 </div>
               ))}
             </div>
@@ -183,7 +226,7 @@ export default function AboutPage() {
         </section>
       </MotionReveal>
 
-      {/* Languages */}
+      {/* F. Languages */}
       <MotionReveal delay={0.14}>
         <section className="mt-16 border-t border-graphite/80 pt-14 sm:mt-20">
           <div className="grid gap-10 lg:grid-cols-12">
@@ -211,16 +254,47 @@ export default function AboutPage() {
         </section>
       </MotionReveal>
 
-      {/* Achievements — intentionally omitted when empty */}
-      {achievements.length > 0 && (
+      {/* G. CV Access (Unlinked until CV PDF is provided in public/) */}
+      <MotionReveal delay={0.15}>
         <section className="mt-16 border-t border-graphite/80 pt-14 sm:mt-20">
-          <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-steel">
-            Achievements
-          </h2>
+          <div className="grid gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-steel">
+                Curriculum Vitae
+              </h2>
+            </div>
+            <div className="lg:col-span-8">
+              <div className="flex flex-wrap gap-4">
+                <a
+                  href="/cv/MennaBaligh.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 border border-silver bg-pearl px-5 py-3 font-mono text-xs font-medium uppercase tracking-wider text-obsidian transition-colors hover:bg-silver"
+                >
+                  VIEW CV
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+                <a
+                  href="/cv/MennaBaligh.pdf"
+                  download="MennaBaligh.pdf"
+                  className="group inline-flex items-center gap-2 border border-steel/60 bg-transparent px-5 py-3 font-mono text-xs font-medium uppercase tracking-wider text-pearl transition-colors hover:border-silver hover:bg-charcoal/50"
+                >
+                  DOWNLOAD PDF
+                  <ArrowDown
+                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+              </div>
+            </div>
+          </div>
         </section>
-      )}
+      </MotionReveal>
 
-      {/* Closing CTA */}
+      {/* H. Final CTA */}
       <MotionReveal delay={0.16}>
         <section className="mt-20 border-t border-graphite/80 pt-16 sm:mt-24">
           <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-end">
@@ -237,9 +311,9 @@ export default function AboutPage() {
               href="/contact"
               className="group inline-flex items-center gap-2.5 border border-silver bg-pearl px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-wider text-obsidian transition-colors hover:bg-silver"
             >
-              Get in Touch
+              GET IN TOUCH
               <ArrowRight
-                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
                 aria-hidden="true"
               />
             </Link>
