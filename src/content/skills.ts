@@ -1,3 +1,58 @@
+export interface CapabilityItem {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export const capabilities: CapabilityItem[] = [
+  {
+    number: "01",
+    title: "Backend Development",
+    description: "Laravel · PHP 8.3 · Clean Architecture",
+  },
+  {
+    number: "02",
+    title: "API Engineering",
+    description: "RESTful APIs · Versioning · Response Optimization",
+  },
+  {
+    number: "03",
+    title: "Database Design",
+    description: "MySQL · Schema Modeling · Query Optimization",
+  },
+  {
+    number: "04",
+    title: "System Architecture",
+    description: "Multi-tenancy · Services & Modular Design",
+  },
+  {
+    number: "05",
+    title: "Authentication & Authorization",
+    description: "Sanctum · JWT · RBAC (Spatie)",
+  },
+  {
+    number: "06",
+    title: "Real-time Communication",
+    description: "Laravel Reverb · WebSockets · Firebase",
+  },
+  {
+    number: "07",
+    title: "Testing & API Documentation",
+    description: "Pest · Scalar · Swagger · Postman",
+  },
+  {
+    number: "08",
+    title: "Third-party Integrations",
+    description:
+      "Paymob · Stripe · PayPal · Brevo · Vonage · Azure Blob Storage · AI APIs",
+  },
+  {
+    number: "09",
+    title: "Deployment & Hosting",
+    description: "Railway · cPanel · GitHub Actions",
+  },
+];
+
 export interface SkillCategory {
   id: string;
   title: string;
