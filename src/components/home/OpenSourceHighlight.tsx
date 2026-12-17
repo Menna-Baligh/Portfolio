@@ -1,6 +1,8 @@
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { contributions } from "@/content/contributions";
 import { MotionReveal } from "./MotionReveal";
+import { PullRequestCard } from "@/components/open-source/PullRequestCard";
 
 export function OpenSourceHighlight() {
   const featured = contributions[0];
@@ -29,44 +31,28 @@ export function OpenSourceHighlight() {
         </div>
       </MotionReveal>
 
-      <MotionReveal delay={0.08}>
-        <div className="mt-12 border border-graphite/80 bg-charcoal/40 p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-graphite/80 pb-5">
-            <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
-              <span className="text-pearl">{featured.repository}</span>
-              <span aria-hidden="true" className="text-graphite">
-                /
-              </span>
-              <span className="text-silver">{featured.pullRequest}</span>
-              <span aria-hidden="true" className="text-graphite">
-                /
-              </span>
-              <span className="text-steel">{featured.contributionType}</span>
-            </div>
+      <div className="mt-12">
+        <PullRequestCard contribution={featured} variant="compact" />
+      </div>
 
-            <span className="border border-graphite bg-obsidian px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-silver">
-              {featured.status}
-            </span>
-          </div>
-
-          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
-            {featured.description}
-          </p>
-
-          <div className="mt-6">
-            <a
-              href={featured.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-silver transition-colors hover:text-pearl"
-            >
-              View Pull Request on GitHub
-              <ArrowUpRight
-                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+      <MotionReveal delay={0.12}>
+        <div className="mt-8 flex justify-end">
+          <Link
+            href="/open-source"
+            className="group relative inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-silver transition-colors hover:text-pearl"
+          >
+            <span className="relative">
+              VIEW ALL CONTRIBUTIONS
+              <span
                 aria-hidden="true"
+                className="absolute inset-x-0 -bottom-1 h-px origin-left scale-x-0 bg-silver transition-transform duration-200 group-hover:scale-x-100"
               />
-            </a>
-          </div>
+            </span>
+            <ArrowRight
+              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+              aria-hidden="true"
+            />
+          </Link>
         </div>
       </MotionReveal>
     </section>
