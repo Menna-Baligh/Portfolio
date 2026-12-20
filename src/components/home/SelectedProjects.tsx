@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { featuredProjects } from "@/content/projects";
 import { MotionReveal } from "@/components/motion/MotionReveal";
 import { MOTION_EASE as EASE } from "@/lib/motion";
@@ -136,42 +136,62 @@ export function SelectedProjects() {
                 </button>
 
                 {/* Drawer Interior (Revealed on Open) */}
-                {isOpen && (
-                  <div
-                    id={`drawer-panel-${project.slug}`}
-                    className="border-t border-graphite/80 bg-obsidian/60 px-5 py-5 sm:px-7 sm:py-6"
-                  >
-                    <p className="max-w-3xl text-sm leading-relaxed text-silver">
-                      {project.summary}
-                    </p>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      id={`drawer-panel-${project.slug}`}
+                      initial={
+                        prefersReducedMotion
+                          ? false
+                          : { opacity: 0, height: 0 }
+                      }
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={
+                        prefersReducedMotion
+                          ? { opacity: 0 }
+                          : { opacity: 0, height: 0 }
+                      }
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0 }
+                          : { duration: 0.25, ease: EASE }
+                      }
+                      className="overflow-hidden border-t border-graphite/80 bg-obsidian/60"
+                    >
+                      <div className="px-5 py-5 sm:px-7 sm:py-6">
+                        <p className="max-w-3xl text-sm leading-relaxed text-silver">
+                          {project.summary}
+                        </p>
 
-                    <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                      {previewStack.length > 0 && (
-                        <div className="flex flex-wrap gap-1.5">
-                          {previewStack.map((tech) => (
-                            <span
-                              key={tech}
-                              className="border border-graphite bg-charcoal px-2.5 py-1 font-mono text-[11px] text-silver"
-                            >
-                              {tech}
-                            </span>
-                          ))}
+                        <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                          {previewStack.length > 0 && (
+                            <div className="flex flex-wrap gap-1.5">
+                              {previewStack.map((tech) => (
+                                <span
+                                  key={tech}
+                                  className="border border-graphite bg-charcoal px-2.5 py-1 font-mono text-[11px] text-silver"
+                                >
+                                  {tech}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+
+                          <Link
+                            href={`/projects/${project.slug}`}
+                            className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-pearl transition-colors hover:text-silver"
+                          >
+                            View Case Study
+                            <ArrowUpRight
+                              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                              aria-hidden="true"
+                            />
+                          </Link>
                         </div>
-                      )}
-
-                      <Link
-                        href={`/projects/${project.slug}`}
-                        className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-pearl transition-colors hover:text-silver"
-                      >
-                        View Case Study
-                        <ArrowUpRight
-                          className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                          aria-hidden="true"
-                        />
-                      </Link>
-                    </div>
-                  </div>
-                )}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </motion.div>
             );
           })}

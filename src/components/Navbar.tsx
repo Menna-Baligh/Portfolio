@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { profile } from "@/content/profile";
+import { MOTION_EASE } from "@/lib/motion";
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -83,7 +84,12 @@ export function Navbar() {
               >
                 {item.label}
                 {active && (
-                  <span
+                  <motion.span
+                    layoutId={shouldReduceMotion ? undefined : "nav-active-underline"}
+                    transition={{
+                      duration: shouldReduceMotion ? 0 : 0.22,
+                      ease: MOTION_EASE,
+                    }}
                     aria-hidden="true"
                     className="absolute inset-x-0 -bottom-px h-px bg-silver"
                   />
