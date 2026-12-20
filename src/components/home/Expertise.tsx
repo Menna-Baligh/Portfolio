@@ -17,10 +17,8 @@ export function Expertise() {
 
   const activeIndex = hoveredIndex ?? selectedIndex;
   const activeCapability = capabilities[activeIndex] ?? capabilities[0];
-  const progressPercent =
-    capabilities.length > 1
-      ? (activeIndex / (capabilities.length - 1)) * 100
-      : 0;
+  const progressRatio =
+    capabilities.length > 1 ? activeIndex / (capabilities.length - 1) : 0;
 
   useEffect(() => {
     const elements = itemRefs.current.filter(
@@ -105,11 +103,12 @@ export function Expertise() {
             className="absolute bottom-5 left-[11px] top-5 w-px bg-graphite/80"
           />
 
-          {/* Active Emerald Progress Line */}
+          {/* Active Emerald Progress Line (GPU-composited scaleY) */}
           <motion.div
             aria-hidden="true"
-            className="absolute left-[11px] top-5 w-px origin-top bg-[#10B981]"
-            animate={{ height: `calc(${progressPercent}% - 20px)` }}
+            className="absolute bottom-5 left-[11px] top-5 w-px bg-[#10B981]"
+            style={{ transformOrigin: "top" }}
+            animate={{ scaleY: progressRatio }}
             transition={
               prefersReducedMotion
                 ? { duration: 0 }
