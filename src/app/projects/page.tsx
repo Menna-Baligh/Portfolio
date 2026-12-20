@@ -55,13 +55,13 @@ export default function ProjectsPage() {
               <MotionReveal key={project.slug} delay={index * 0.04}>
                 <Link
                   href={`/projects/${project.slug}`}
-                  className={`group block transition-colors hover:bg-charcoal/40 sm:px-4 ${
+                  className={`group block border-l-2 border-transparent transition-colors duration-200 hover:border-silver/60 hover:bg-charcoal/40 focus-visible:border-silver/60 focus-visible:bg-charcoal/40 sm:px-4 ${
                     isLead ? "py-10 sm:py-12" : "py-8"
                   }`}
                 >
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-12 sm:items-start sm:gap-6">
                     <div className="flex items-baseline gap-4 sm:col-span-4">
-                      <span className="font-mono text-xs text-steel">
+                      <span className="font-mono text-xs text-steel transition-colors duration-200 group-hover:text-silver group-focus-visible:text-silver">
                         {project.number}
                       </span>
                       <div className="space-y-1">

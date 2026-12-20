@@ -72,7 +72,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-steel transition-colors hover:text-pearl"
         >
           <ArrowLeft
-            className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
+            className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-1 group-focus-visible:-translate-x-1"
             aria-hidden="true"
           />
           Back to All Projects
@@ -80,7 +80,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       </MotionReveal>
 
       {/* Section 1 — Project Header */}
-      <MotionReveal delay={0.05}>
+      <MotionReveal delay={0.04}>
         <header className="mt-10 space-y-5 border-b border-graphite/80 pb-10">
           <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.16em] text-steel">
             <span>Project {project.number}</span>
@@ -143,7 +143,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
       <div className="mt-12 space-y-12">
         {/* Section 2 — Overview */}
-        <MotionReveal delay={0.08}>
+        <MotionReveal delay={0.06}>
           <section className="space-y-3">
             <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-steel">
               Overview
@@ -161,7 +161,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
         {/* Section 3 — Problem / Challenge */}
         {project.problem && (
-          <MotionReveal delay={0.1}>
+          <MotionReveal delay={0.08}>
             <section className="space-y-3 border-t border-graphite/80 pt-10">
               <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-steel">
                 The Problem / Challenge
@@ -175,7 +175,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
         {/* Section 4 — My Role */}
         {showRole && (
-          <MotionReveal delay={0.12}>
+          <MotionReveal delay={0.09}>
             <section className="space-y-3 border-t border-graphite/80 pt-10">
               <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-steel">
                 {project.role ? "My Role" : "Collaboration"}
@@ -196,7 +196,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
         {/* Section 5 — Engineering Approach */}
         {project.approach && project.approach.length > 0 && (
-          <MotionReveal delay={0.14}>
+          <MotionReveal delay={0.1}>
             <section className="space-y-4 border-t border-graphite/80 pt-10">
               <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-steel">
                 Engineering Approach
@@ -218,7 +218,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
         {/* Section 6 — Key Features */}
         {showFeatures && project.features && (
-          <MotionReveal delay={0.16}>
+          <MotionReveal delay={0.11}>
             <section className="space-y-4 border-t border-graphite/80 pt-10">
               <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-steel">
                 Key Features
@@ -243,7 +243,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
         {/* Section 7 — Technical Architecture */}
         {project.architecture && (
-          <MotionReveal delay={0.18}>
+          <MotionReveal delay={0.11}>
             <section className="space-y-3 border-t border-graphite/80 pt-10">
               <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-steel">
                 Technical Architecture
@@ -257,7 +257,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
         {/* Section 8 — Technology Stack */}
         {showStack && project.stack && (
-          <MotionReveal delay={0.2}>
+          <MotionReveal delay={0.12}>
             <section className="space-y-4 border-t border-graphite/80 pt-10">
               <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-steel">
                 Technology Stack
@@ -278,7 +278,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
         {/* Section 9 — Project Links */}
         {showRepo && project.repoUrl && (
-          <MotionReveal delay={0.22}>
+          <MotionReveal delay={0.12}>
             <section className="space-y-4 border-t border-graphite/80 pt-10">
               <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-steel">
                 Project Links
@@ -315,7 +315,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             >
               <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-steel transition-colors group-hover:text-silver">
                 <ArrowLeft
-                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-1 group-focus-visible:-translate-x-1"
                   aria-hidden="true"
                 />
                 Previous Project
@@ -330,7 +330,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-steel transition-colors hover:text-pearl"
             >
               <ArrowLeft
-                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-1 group-focus-visible:-translate-x-1"
                 aria-hidden="true"
               />
               All Projects
@@ -347,7 +347,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-steel transition-colors group-hover:text-silver">
                 Next Project
                 <ArrowRight
-                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1 group-focus-visible:translate-x-1"
                   aria-hidden="true"
                 />
               </span>
@@ -362,7 +362,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             >
               Back to All Projects
               <ArrowRight
-                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1 group-focus-visible:translate-x-1"
                 aria-hidden="true"
               />
             </Link>
