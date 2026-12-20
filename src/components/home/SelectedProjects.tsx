@@ -5,9 +5,8 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { featuredProjects } from "@/content/projects";
-import { MotionReveal } from "./MotionReveal";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
+import { MotionReveal } from "@/components/motion/MotionReveal";
+import { MOTION_EASE as EASE } from "@/lib/motion";
 
 export function SelectedProjects() {
   const [activeSlug, setActiveSlug] = useState<string | null>(null);

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { getProjectBySlug, projects } from "@/content/projects";
-import { MotionReveal } from "@/components/home/MotionReveal";
+import { MotionReveal } from "@/components/motion/MotionReveal";
 
 interface CaseStudyPageProps {
   params: Promise<{ slug: string }>;

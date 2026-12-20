@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { contributions } from "@/content/contributions";
 import { profile } from "@/content/profile";
-import { MotionReveal } from "@/components/home/MotionReveal";
+import { MotionReveal } from "@/components/motion/MotionReveal";
 import { PullRequestCard } from "@/components/open-source/PullRequestCard";
 
 export const metadata: Metadata = {

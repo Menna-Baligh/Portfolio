@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { profile } from "@/content/profile";
-import { MotionReveal } from "./MotionReveal";
+import { MotionReveal } from "@/components/motion/MotionReveal";
 
 export function AboutPreview() {
   return (

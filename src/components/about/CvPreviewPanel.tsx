@@ -3,8 +3,8 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { profile } from "@/content/profile";
+import { MOTION_EASE as EASE } from "@/lib/motion";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
 const CV_PATH = profile.cv.path;
 const CV_PREVIEW_SRC = `${CV_PATH}#page=1&view=FitH&toolbar=0&navpanes=0&scrollbar=0`;
 

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { profile } from "@/content/profile";
 import { education, trainings } from "@/content/education";
-import { MotionReveal } from "@/components/home/MotionReveal";
+import { MotionReveal } from "@/components/motion/MotionReveal";
 import { CvPreviewPanel } from "@/components/about/CvPreviewPanel";
 import { CapabilityMap } from "@/components/about/CapabilityMap";
 

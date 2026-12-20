@@ -4,8 +4,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { profile } from "@/content/profile";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
+import { MOTION_EASE as EASE } from "@/lib/motion";
 
 export function Hero() {
   const prefersReducedMotion = useReducedMotion() === true;

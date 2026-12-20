@@ -3,9 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { capabilities } from "@/content/skills";
-import { MotionReveal } from "./MotionReveal";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
+import { MotionReveal } from "@/components/motion/MotionReveal";
+import { MOTION_EASE as EASE } from "@/lib/motion";
 
 export function Expertise() {
   const [selectedIndex, setSelectedIndex] = useState(0);

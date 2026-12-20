@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { contributions } from "@/content/contributions";
-import { MotionReveal } from "./MotionReveal";
+import { MotionReveal } from "@/components/motion/MotionReveal";
 import { PullRequestCard } from "@/components/open-source/PullRequestCard";
 
 export function OpenSourceHighlight() {

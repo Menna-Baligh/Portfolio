@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/content/projects";
-import { MotionReveal } from "@/components/home/MotionReveal";
+import { MotionReveal } from "@/components/motion/MotionReveal";
 
 export const metadata: Metadata = {
   title: {

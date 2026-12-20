@@ -3,13 +3,12 @@
 import { ArrowUpRight, GitMerge } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import type { OpenSourceContribution } from "@/content/contributions";
+import { MOTION_EASE as EASE } from "@/lib/motion";
 
 interface PullRequestCardProps {
   contribution: OpenSourceContribution;
   variant?: "compact" | "expanded";
 }
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function PullRequestCard({
   contribution,

@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { MOTION_DURATION, MOTION_VIEWPORT } from "@/lib/motion";
 
 interface MotionRevealProps {
   children: ReactNode;
@@ -24,8 +25,8 @@ export function MotionReveal({
     <motion.div
       initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.45, delay, ease: "easeOut" }}
+      viewport={MOTION_VIEWPORT}
+      transition={{ duration: MOTION_DURATION.base, delay, ease: "easeOut" }}
       className={className}
     >
       {children}

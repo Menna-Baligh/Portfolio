@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { MOTION_EASE as EASE } from "@/lib/motion";
 
 interface CapabilityModule {
   id: string;
@@ -77,8 +78,6 @@ const capabilityGroups: CapabilityGroup[] = [
     ],
   },
 ];
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function CapabilityMap() {
   const [activeId, setActiveId] = useState<string | null>(null);

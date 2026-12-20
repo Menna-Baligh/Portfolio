@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowUpRight, Mail, MessageCircle, Phone, Send } from "lucide-react";
 import { profile } from "@/content/profile";
-import { MotionReveal } from "@/components/home/MotionReveal";
+import { MotionReveal } from "@/components/motion/MotionReveal";
 import { ContactCopyButton } from "@/components/contact/ContactCopyButton";
 
 export const metadata: Metadata = {
