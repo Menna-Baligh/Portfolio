@@ -21,8 +21,14 @@ export interface ProfileContent {
   email: string;
   phone: string;
   phoneHref: string;
+  whatsappUrl: string;
+  telegramUrl: string;
   githubUrl: string;
   linkedinUrl: string;
+  cv: {
+    path: string;
+    fileName: string;
+  };
   availability: string[];
   workPreferences: string[];
   languages: {
@@ -52,8 +58,14 @@ export const profile: ProfileContent = {
   email: "mennabaligh317@gmail.com",
   phone: "01019018138",
   phoneHref: "tel:+201019018138",
+  whatsappUrl: "https://wa.me/201019018138",
+  telegramUrl: "https://t.me/MennaBaligh",
   githubUrl: "https://github.com/Menna-Baligh",
   linkedinUrl: "https://linkedin.com/in/menna-baligh-29643b348",
+  cv: {
+    path: "/cv/MennaBaligh.pdf",
+    fileName: "MennaBaligh.pdf",
+  },
   availability: ["Full-time", "Internship", "Part-time", "Freelance"],
   workPreferences: ["Remote", "On-site", "Hybrid"],
   languages: [

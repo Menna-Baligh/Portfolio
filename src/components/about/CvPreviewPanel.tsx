@@ -2,9 +2,10 @@
 
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
+import { profile } from "@/content/profile";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const CV_PATH = "/cv/MennaBaligh.pdf";
+const CV_PATH = profile.cv.path;
 const CV_PREVIEW_SRC = `${CV_PATH}#page=1&view=FitH&toolbar=0&navpanes=0&scrollbar=0`;
 
 export function CvPreviewPanel() {
@@ -52,7 +53,7 @@ export function CvPreviewPanel() {
 
         <a
           href={CV_PATH}
-          download="MennaBaligh.pdf"
+          download={profile.cv.fileName}
           className="group inline-flex h-11 items-center gap-2 border border-steel/60 bg-transparent px-5 font-mono text-xs font-medium uppercase tracking-wider text-pearl transition-colors hover:border-silver hover:bg-charcoal/50"
         >
           DOWNLOAD CV

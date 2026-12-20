@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
+import { profile } from "@/content/profile";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -16,6 +17,15 @@ export function Hero() {
           initial: { opacity: 0, y: 16 },
           animate: { opacity: 1, y: 0 },
           transition: { duration: 0.65, delay, ease: EASE },
+        };
+
+  const jsonLine = (delay: number) =>
+    prefersReducedMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 4 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.35, delay, ease: EASE },
         };
 
   return (
@@ -41,7 +51,7 @@ export function Hero() {
           >
             <span
               aria-hidden="true"
-              className="animate-status-pulse inline-block h-1.5 w-1.5 rounded-full bg-silver"
+              className="animate-status-pulse inline-block h-1.5 w-1.5 rounded-full bg-[#10B981]"
             />
             <span>MANSOURA, EGYPT / OPEN TO OPPORTUNITIES</span>
           </motion.div>
@@ -113,6 +123,19 @@ export function Hero() {
             >
               LET&apos;S CONNECT
             </Link>
+
+            <a
+              href={profile.cv.path}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-1.5 px-2 py-2 font-mono text-xs uppercase tracking-wider text-silver transition-colors hover:text-pearl"
+            >
+              VIEW RESUME
+              <ArrowUpRight
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </a>
           </motion.div>
         </div>
 
@@ -129,43 +152,62 @@ export function Hero() {
         >
           <div
             aria-label="Developer API profile representation"
-            className="relative overflow-hidden rounded-sm border border-graphite bg-charcoal/70"
+            className="rounded-sm border border-graphite bg-charcoal/70"
           >
-            {/* Subtle Continuous Scan Line */}
-            <div
-              aria-hidden="true"
-              className="animate-panel-scan pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-silver/25 to-transparent"
-            />
             <div className="flex items-center justify-between border-b border-graphite px-4 py-2.5 font-mono text-xs">
               <span className="text-silver">GET /api/v1/profile</span>
-              <span className="text-muted">200 OK</span>
+              <span className="inline-flex items-center gap-2 text-muted">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-[#10B981]"
+                />
+                200 OK
+              </span>
             </div>
 
-            <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed sm:p-5 sm:text-[13px]">
-              <code>
-                <span className="text-steel">{"{\n"}</span>
-                <span className="text-silver">{"  \"developer\""}</span>
-                <span className="text-steel">{": "}</span>
-                <span className="text-pearl">{"\"Menna Baligh\""}</span>
-                <span className="text-steel">{",\n"}</span>
-                <span className="text-silver">{"  \"role\""}</span>
-                <span className="text-steel">{": "}</span>
-                <span className="text-pearl">{"\"Backend Developer\""}</span>
-                <span className="text-steel">{",\n"}</span>
-                <span className="text-silver">{"  \"stack\""}</span>
-                <span className="text-steel">{": [\n"}</span>
-                <span className="text-pearl">{"    \"Laravel\""}</span>
-                <span className="text-steel">{",\n"}</span>
-                <span className="text-pearl">{"    \"PHP\""}</span>
-                <span className="text-steel">{",\n"}</span>
-                <span className="text-pearl">{"    \"MySQL\""}</span>
-                <span className="text-steel">{"\n  ],\n"}</span>
-                <span className="text-silver">{"  \"location\""}</span>
-                <span className="text-steel">{": "}</span>
-                <span className="text-pearl">{"\"Mansoura, Egypt\""}</span>
-                <span className="text-steel">{"\n}"}</span>
-              </code>
-            </pre>
+            <div className="overflow-x-auto p-4 font-mono text-xs leading-relaxed sm:p-5 sm:text-[13px]">
+              <motion.div {...jsonLine(0.36)} className="text-steel">
+                {"{"}
+              </motion.div>
+              <motion.div {...jsonLine(0.41)} className="pl-4">
+                <span className="text-silver">&quot;developer&quot;</span>
+                <span className="text-steel">: </span>
+                <span className="text-pearl">&quot;Menna Baligh&quot;</span>
+                <span className="text-steel">,</span>
+              </motion.div>
+              <motion.div {...jsonLine(0.46)} className="pl-4">
+                <span className="text-silver">&quot;role&quot;</span>
+                <span className="text-steel">: </span>
+                <span className="text-pearl">&quot;Backend Developer&quot;</span>
+                <span className="text-steel">,</span>
+              </motion.div>
+              <motion.div {...jsonLine(0.51)} className="pl-4">
+                <span className="text-silver">&quot;stack&quot;</span>
+                <span className="text-steel">: [</span>
+              </motion.div>
+              <motion.div {...jsonLine(0.56)} className="pl-8">
+                <span className="text-pearl">&quot;Laravel&quot;</span>
+                <span className="text-steel">,</span>
+              </motion.div>
+              <motion.div {...jsonLine(0.61)} className="pl-8">
+                <span className="text-pearl">&quot;PHP&quot;</span>
+                <span className="text-steel">,</span>
+              </motion.div>
+              <motion.div {...jsonLine(0.66)} className="pl-8">
+                <span className="text-pearl">&quot;MySQL&quot;</span>
+              </motion.div>
+              <motion.div {...jsonLine(0.71)} className="pl-4 text-steel">
+                {"],"}
+              </motion.div>
+              <motion.div {...jsonLine(0.76)} className="pl-4">
+                <span className="text-silver">&quot;location&quot;</span>
+                <span className="text-steel">: </span>
+                <span className="text-pearl">&quot;Mansoura, Egypt&quot;</span>
+              </motion.div>
+              <motion.div {...jsonLine(0.81)} className="text-steel">
+                {"}"}
+              </motion.div>
+            </div>
           </div>
         </motion.div>
       </div>

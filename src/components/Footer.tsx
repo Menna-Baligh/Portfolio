@@ -38,7 +38,7 @@ export function Footer() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-6 font-mono text-xs text-steel">
+          <div className="flex flex-wrap items-center gap-6 font-mono text-xs text-steel">
             <a
               href={profile.githubUrl}
               target="_blank"
@@ -54,6 +54,14 @@ export function Footer() {
               className="transition-colors hover:text-silver"
             >
               LinkedIn
+            </a>
+            <a
+              href={profile.cv.path}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-silver"
+            >
+              RESUME &#8599;
             </a>
           </div>
         </div>
