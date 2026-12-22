@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { SignatureIntro } from "@/components/intro/SignatureIntro";
 import { profile } from "@/content/profile";
 import { getSiteUrl } from "@/lib/site";
 
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${manrope.variable} ${inter.variable} ${jetbrainsMono.variable} h-full scroll-smooth`}
     >
       <body className="flex min-h-full flex-col bg-obsidian font-sans text-pearl antialiased selection:bg-graphite selection:text-pearl">
+        <SignatureIntro />
         <Navbar />
         <div className="flex-1">{children}</div>
         <Footer />
